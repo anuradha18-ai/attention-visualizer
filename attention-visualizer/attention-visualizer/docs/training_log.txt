@@ -1,0 +1,9 @@
+$ python -m nmt.train --epochs 3 --batch-size 128 --lr 3e-3
+corpus: 30,000 pairs  (train 28,000 / val 1,000 / test 1,000)
+vocab: src 115, tgt 184  |  parameters: 1,828,664
+epoch  1 | train 1.7701 | val 0.0093 | 82s
+epoch  2 | train 0.0070 | val 0.0015 | 157s     <- best checkpoint shipped in this zip
+(run was cut off by the build sandbox's time limit during epoch 3; the epoch-2 checkpoint was kept)
+
+$ python -m nmt.evaluate
+test BLEU 100.00 | exact match 100.0% (1000 sentences)

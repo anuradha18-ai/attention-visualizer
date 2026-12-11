@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attention Visualizer · EN→ES Neural Machine Translation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>Attention Visualizer</h1>
+    <p>See which English words a GRU encoder-decoder looks at while it writes each Spanish word.</p>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="input-title">
+      <h2 id="input-title">1 · Translate a sentence</h2>
+      <form id="translate-form" autocomplete="off">
+        <label for="sentence" class="sr-only">English sentence</label>
+        <input id="sentence" type="text" maxlength="200" placeholder="e.g. the big dog runs today ." required>
+        <button type="submit" class="primary">Translate</button>
+      </form>
+      <div class="chips" id="examples" aria-label="Example sentences"></div>
+      <p id="status" class="status" role="status"></p>
+    </section>
+
+    <section class="card" id="result" hidden aria-labelledby="result-title">
+      <h2 id="result-title">2 · Result</h2>
+      <p class="translation"><span class="muted">Spanish:</span> <strong id="translation"></strong></p>
+      <p id="unknown-warning" class="warning" hidden></p>
+
+      <div class="controls">
+        <div class="control-group">
+          <span class="control-label" id="head-label">Attention head</span>
+          <div id="head-buttons" class="segmented" role="group" aria-labelledby="head-label"></div>
+        </div>
+        <div class="control-group">
+          <span class="control-label" id="view-label">View</span>
+          <div class="segmented" role="group" aria-labelledby="view-label">
+            <button type="button" data-view="heatmap" aria-pressed="true">Heatmap</button>
+            <button type="button" data-view="lines" aria-pressed="false">Alignment lines</button>
+          </div>
+        </div>
+        <div class="control-group" id="threshold-group" hidden>
+          <label class="control-label" for="threshold">Min. weight: <output id="threshold-value">0.10</output></label>
+          <input id="threshold" type="range" min="0" max="0.6" step="0.01" value="0.10">
+        </div>
+      </div>
+
+      <div id="main-view" class="viz-scroll"></div>
+      <p class="hint">Rows are generated Spanish tokens, columns are English source tokens. Each row sums to 1.
+        Hover a cell or a word to inspect it.</p>
+    </section>
+
+    <section class="card" id="compare" hidden aria-labelledby="compare-title">
+      <h2 id="compare-title">3 · Compare heads</h2>
+      <p class="muted">The decoder has several attention heads in one layer; each head can specialise.
+        Click a thumbnail to inspect it above.</p>
+      <div id="small-multiples" class="small-multiples"></div>
+    </section>
+
+    <section class="card">
+      <h2>About this model</h2>
+      <p id="model-info" class="muted">Loading…</p>
+      <details>
+        <summary>Words the model knows</summary>
+        <p id="vocab-list" class="vocab"></p>
+      </details>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
